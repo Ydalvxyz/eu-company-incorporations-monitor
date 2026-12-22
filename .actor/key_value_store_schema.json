@@ -1,0 +1,13 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "European New Company Incorporations Monitor Key-Value Store",
+  "collections": {
+    "runSummary": {
+      "title": "Run Summary",
+      "key": "RUN_SUMMARY",
+      "contentTypes": [
+        "application/json"
+      ]
+    }
+  }
+}

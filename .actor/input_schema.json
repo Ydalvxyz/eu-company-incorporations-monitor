@@ -1,0 +1,82 @@
+{
+  "title": "European New Company Incorporations Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Registry Sources",
+      "type": "array",
+      "description": "Official European national business registries to query.",
+      "default": [
+        "france-sirene-incorporations",
+        "norway-brreg-incorporations"
+      ],
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "france-sirene-incorporations",
+          "norway-brreg-incorporations"
+        ],
+        "enumTitles": [
+          "France SIRENE (API Recherche d'Entreprises)",
+          "Norway Brønnøysundregistrene (Enhetsregisteret)"
+        ]
+      }
+    },
+    "keywords": {
+      "title": "Keywords Filter",
+      "type": "array",
+      "description": "Optional keywords to filter companies by name, industry description, legal form, or city.",
+      "default": [],
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "query": {
+      "title": "France Registry Search Query",
+      "type": "string",
+      "description": "Optional search term passed directly to France API Recherche d'Entreprises (e.g. 'SAS', 'tech', 'consulting').",
+      "default": "",
+      "editor": "textfield"
+    },
+    "franceDepartment": {
+      "title": "France Department Code",
+      "type": "string",
+      "description": "Optional 2- or 3-digit French department code (e.g. '75' for Paris, '69' for Rhône).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "franceNafCode": {
+      "title": "France NAF / APE Activity Code",
+      "type": "string",
+      "description": "Optional NAF activity code filter for France (e.g. '62.01Z' for software programming).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "sinceDate": {
+      "title": "Incorporated Since (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Only emit companies incorporated or registered on or after this ISO date.",
+      "default": "",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Max Total Records",
+      "type": "integer",
+      "description": "Maximum total company incorporation records to emit across all selected sources.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "maxItemsPerSource": {
+      "title": "Max Records Per Source",
+      "type": "integer",
+      "description": "Maximum records to emit from each selected registry source.",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 250
+    }
+  }
+}

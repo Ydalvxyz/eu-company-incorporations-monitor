@@ -1,0 +1,180 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": true,
+    "required": [
+      "recordId",
+      "source",
+      "country",
+      "registryId",
+      "companyName",
+      "status",
+      "sourceUrl",
+      "contentHash",
+      "scrapedAt"
+    ],
+    "properties": {
+      "recordId": {
+        "type": "string"
+      },
+      "source": {
+        "type": "string"
+      },
+      "country": {
+        "type": "string"
+      },
+      "registryId": {
+        "type": "string"
+      },
+      "secondaryId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "companyName": {
+        "type": "string"
+      },
+      "legalForm": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "status": {
+        "type": "string"
+      },
+      "incorporationDate": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "registrationDate": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "industryCode": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "industryDescription": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "address": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "city": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "postalCode": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "region": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "employeeBand": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "directors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "website": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "sourceUrl": {
+        "type": "string"
+      },
+      "contentHash": {
+        "type": "string"
+      },
+      "scrapedAt": {
+        "type": "string"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "European Company Incorporations",
+      "transformation": {
+        "fields": [
+          "country",
+          "companyName",
+          "registryId",
+          "legalForm",
+          "registrationDate",
+          "industryCode",
+          "city",
+          "sourceUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "country": {
+            "label": "Country",
+            "format": "text"
+          },
+          "companyName": {
+            "label": "Company",
+            "format": "text"
+          },
+          "registryId": {
+            "label": "Registry ID",
+            "format": "text"
+          },
+          "legalForm": {
+            "label": "Legal Form",
+            "format": "text"
+          },
+          "registrationDate": {
+            "label": "Registered",
+            "format": "date"
+          },
+          "industryCode": {
+            "label": "NACE/NAF",
+            "format": "text"
+          },
+          "city": {
+            "label": "City",
+            "format": "text"
+          },
+          "sourceUrl": {
+            "label": "Source",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}
